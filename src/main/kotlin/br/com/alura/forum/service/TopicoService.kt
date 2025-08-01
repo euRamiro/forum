@@ -2,6 +2,7 @@ package br.com.alura.forum.service
 
 import br.com.alura.forum.dto.AtualizaTopicoForm
 import br.com.alura.forum.dto.NovoTopicoForm
+import br.com.alura.forum.dto.TopicoPorCategoriaDto
 import br.com.alura.forum.dto.TopicoView
 import br.com.alura.forum.exception.NotFoundException
 import br.com.alura.forum.mapper.TopicoFormMapper
@@ -57,6 +58,10 @@ class TopicoService(
 
     fun excluir(id: Long) {
         topicoRepository.deleteById(id)
+    }
+
+    fun relatorioPorCategoria(): List<TopicoPorCategoriaDto> {
+        return topicoRepository.relatorioPorCategoria()
     }
 
 }
